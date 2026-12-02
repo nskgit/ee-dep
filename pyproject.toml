@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gist-api"
+version = "1.0.0"
+description = "HTTP API that returns a GitHub user's public gists."
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0,<4.0",
+    "requests>=2.31,<3.0",
+    "gunicorn>=22.0,<24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.3,<10.0",
+    "ruff>=0.6,<1.0",
+    "bandit>=1.7,<2.0",
+    "pip-audit>=2.7,<3.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["gist_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Lean, recommended rule set: pycodestyle (E/W), pyflakes (F), import sorting (I).
+# Security (S) is intentionally left to bandit to avoid duplicate findings.
+select = ["E", "F", "I", "W"]
