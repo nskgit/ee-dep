@@ -19,7 +19,7 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
 
     @app.errorhandler(HTTPException)
     def handle_http_error(error: HTTPException) -> tuple[Response, int]:
-        """Return HTTP errors such as 400, 404, 405 and 502 as JSON."""
+        """Return HTTP errors such as 400, 404, 405 and 500 as JSON."""
         return jsonify(error=error.description), error.code
 
     @app.get("/health")

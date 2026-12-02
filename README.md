@@ -167,7 +167,7 @@ GITHUB_TOKEN=<token> docker compose up --build
 
 - **Logging:** application logs go to the console and to the log file in one layout. Inside the container the file is `/home/appuser/logs/gist_api.log`. gunicorn's own and request log lines go to the console only.
 - **Health:** `GET /health` does not call GitHub. The container health check calls it every 30 seconds.
-- **Timeouts and retries:** each GitHub call times out after 5 seconds. Timeouts, connection errors and GitHub 5xx responses are retried 3 times, 2 seconds apart. Other errors are not retried. The worst case is about 26 seconds, below gunicorn's default 30-second worker timeout.
+- **Timeouts and retries:** GitHub gets 5 seconds to accept a connection and 5 seconds for each wait for data. Timeouts, connection errors and GitHub 5xx responses are retried 3 times, 2 seconds apart. Other errors are not retried. If GitHub does not respond at all, the request gives up after about 26 seconds, below gunicorn's default 30-second worker timeout.
 - **Rate limits:** unauthenticated callers share GitHub's limit of 60 requests per hour per address. Set `GITHUB_TOKEN` to raise it.
 - **Container:** listens on port 8080, runs as a non-root user (uid 10001) and starts gunicorn directly, so it shuts down cleanly on a stop signal.
 

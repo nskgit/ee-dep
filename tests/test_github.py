@@ -84,7 +84,7 @@ class TestFetchGists:
         # Validation
         assert status == expected_status
         assert body == {"error": expected_error}
-        mock_get.assert_called_once() 
+        mock_get.assert_called_once()
 
     @patch("gist_api.github.requests.get")
     def test_retry_success(self, mock_get: MagicMock, mock_config: dict) -> None:
@@ -200,7 +200,6 @@ class TestFetchGists:
         # Validation
         assert str(error.value) == expected_message
         mock_get.assert_called_once()
-
 
     @patch("gist_api.github.requests.get")
     def test_token_is_sent_but_not_logged(

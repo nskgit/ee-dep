@@ -62,7 +62,6 @@ def fetch_gists(
         else:
             response_code = response.status_code
             if response_code == 200:
-                logger.info(f"GitHub response is successful - {response_code}")
                 break  # Success: parse the response below.
 
             message = f"GitHub returned {response_code} {response.reason} for user '{username}'"
