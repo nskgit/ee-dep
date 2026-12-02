@@ -68,7 +68,7 @@ In a second terminal, with the virtual environment active:
 
 ```bash
 source .venv/bin/activate
-pytest
+pytest -v
 ```
 
 The tests fake the GitHub API and need no network access.

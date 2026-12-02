@@ -24,7 +24,7 @@ serve: ## Run the API locally without Docker
 	$(BIN)/gunicorn --bind 127.0.0.1:$${PORT:-8080} "gist_api.app:create_app()"
 
 test: ## Run the unit tests
-	LOG_FILE= $(BIN)/python -m pytest
+	LOG_FILE= $(BIN)/python -m pytest -v
 
 lint: ## Check code style and formatting
 	$(BIN)/ruff check $(SOURCES)
