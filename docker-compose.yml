@@ -1,0 +1,27 @@
+# Local container run: docker compose up --build
+# Reference: https://docs.docker.com/reference/compose-file/services/
+
+services:
+  gist-api:
+    build:
+      context: .
+      args:
+        # Passed through when set; otherwise the Dockerfile default applies.
+        - APP_VERSION
+    image: gist-api:${APP_VERSION:-local}
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    environment:
+      PORT: ${PORT:-8080}
+      # Passed through when set; otherwise the application defaults apply.
+      WEB_CONCURRENCY:
+      GITHUB_API_URL:
+      GITHUB_TOKEN:
+      GISTS_PER_PAGE:
+      LOG_LEVEL:
+      LOG_FILE:
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
