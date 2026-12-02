@@ -22,6 +22,11 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
         """Return HTTP errors such as 400, 404, 405 and 502 as JSON."""
         return jsonify(error=error.description), error.code
 
+    @app.get("/health")
+    def health() -> Response:
+        """Report that the service is running, without calling GitHub."""
+        return jsonify(status="ok")
+
     @app.get("/<username>")
     def user_gists(username: str) -> tuple[Response, int]:
         """Return the user's public gists."""
