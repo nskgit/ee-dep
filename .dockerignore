@@ -1,0 +1,6 @@
+# Exclude everything, then allow only what the Dockerfile copies.
+*
+!pyproject.toml
+!gist_api/
+
+**/__pycache__
