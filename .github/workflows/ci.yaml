@@ -31,7 +31,8 @@ jobs:
         id: meta
         env:
           name: job-1-step-level-sathesh
-        run: echo "name=${{ env.name }}" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "name=${{ env.name }}" >> "$GITHUB_OUTPUT"
       - name: s3
         run: echo "Meta output from s2 in job1 is ${{ steps.meta.outputs.name }}"
     outputs:
@@ -48,4 +49,6 @@ jobs:
         run: |
           echo "Job-2 env name - ${{ env.name }}"
           echo "Job-1 output   - ${{ needs.job-1.outputs.out_name }}"
+      - name: second job step 2
+        run:  echo "${{ vars.AGE }} - ${{ secrets.PASSWORD }}"
 
