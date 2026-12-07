@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: second job step 1
-        if: github.event_name == "push" && github.ref == 'refs/heads/solution'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/solution'
         run: |
           echo "Job-2 env name - ${{ env.name }}"
           echo "Job-1 output   - ${{ needs.job-1.outputs.out_name }}"
