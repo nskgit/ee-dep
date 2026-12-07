@@ -7,8 +7,6 @@ on:
   push:
     branches:
       - solution
-    paths:
-      - ee-dep
   workflow_dispatch:
 
 env:
