@@ -41,5 +41,5 @@ jobs:
       - name: second job step 1
         run: |
           echo "Job-2 env name - ${{ env.name }}"
-          echo "Job-1 output   - ${{ needs.job-1.outputs.name }}"
+          echo "Job-1 output   - ${{ needs.job-1.outputs.out_name }}"
 
