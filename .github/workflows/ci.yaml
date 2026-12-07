@@ -36,19 +36,15 @@ jobs:
       - name: s3
         run: echo "${{ steps.meta.outputs.name }}"
 
-  # job-2:
-  #   needs: job-1
-  #   if: success()
-  #   name: job 2
-  #   runs-on: ubuntu-latest
-  #   env:
-  #     name: sat
-  #   steps:
-  #     - name: second job step 1
-  #       id: data
-  #       run: |
-  #         echo "${{ env.name }}"
-  #         echo "${{ needs.data.output.env_out }}"
-  #         echo "${{ env.name }}" >> $GITHUB_OUTPUT
-
+  job-2:
+    needs: job-1
+    if: success()
+    name: job 2
+    runs-on: ubuntu-latest
+    steps:
+      - name: second job step 1
+        id: data
+        run: |
+          echo "Job-2 env name - ${{ env.name }}"
+          echo "Job-1 output   - ${{ needs.job-1.outputs.name }}"
 
