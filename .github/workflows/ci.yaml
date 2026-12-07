@@ -14,9 +14,6 @@ env:
 
 jobs:
   job-1:
-    defaults:
-      run:
-        working-directory: sathesh-home
     runs-on: ubuntu-latest
     env:
       name: job-1-sathesh
