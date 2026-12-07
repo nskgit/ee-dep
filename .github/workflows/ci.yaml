@@ -10,31 +10,32 @@ on:
   workflow_dispatch:
 
 env:
-  name: sathesh
+  name: global-sathesh
+
+defaults:
+  run:
+    working-directory: sathesh-home
+
 
 jobs:
   job-1:
-    name: job 1
     runs-on: ubuntu-latest
-
     env:
-      name: nsk
-
+      name: job-1-sathesh
     steps:
       - name: checkout
         uses: actions/checkout@v7
-
       - name: s1
         run: date && uptime && pwd && ls -lrth
-      
       - name: s2
         id: meta
         env:
-          name: nsk
+          name: job-1-step-level-sathesh
         run: echo "name=${{ env.name }}" >> "$GITHUB_OUTPUT"
-
       - name: s3
-        run: echo "${{ steps.meta.outputs.name }}"
+        run: echo "Meta output from s2 in job1 is ${{ steps.meta.outputs.name }}"
+    outputs:
+      out_name: ${{ steps.meta.outputs.name }}
 
   job-2:
     needs: job-1
@@ -43,7 +44,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: second job step 1
-        id: data
         run: |
           echo "Job-2 env name - ${{ env.name }}"
           echo "Job-1 output   - ${{ needs.job-1.outputs.name }}"
