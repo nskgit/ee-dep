@@ -16,6 +16,7 @@ jobs:
   job-1:
     name: job 1
     runs-on: ubuntu-latest
+
     env:
       name: nsk
 
@@ -30,7 +31,7 @@ jobs:
         id: meta
         env:
           name: nsk
-        run: echo "name=$env" >> "$GITHUB_OUTPUT"
+        run: echo "name=${{ env.name }}" >> "$GITHUB_OUTPUT"
 
       - name: s3
         run: "${{ steps.meta.outputs.name }}"
