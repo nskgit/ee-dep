@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v7
+        with:
+          fetch_depth: 0
       - name: s1
         run: |
           date && uptime && pwd && ls -lrth
