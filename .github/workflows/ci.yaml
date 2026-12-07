@@ -28,10 +28,12 @@ jobs:
       
       - name: s2
         id: meta
-        run: echo "env_out=$env" >> "$GITHUB_OUTPUT"
+        env:
+          name: nsk
+        run: echo "name=$env" >> "$GITHUB_OUTPUT"
 
       - name: s3
-        run: "${{ steps.meta.outputs.version }}"
+        run: "${{ steps.meta.outputs.name }}"
 
   # job-2:
   #   needs: job-1
