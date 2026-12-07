@@ -34,7 +34,7 @@ jobs:
         run: echo "name=${{ env.name }}" >> "$GITHUB_OUTPUT"
 
       - name: s3
-        run: "${{ steps.meta.results.name }}"
+        run: "echo ${{ steps.meta.results.name }}"
 
   # job-2:
   #   needs: job-1
