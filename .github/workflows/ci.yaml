@@ -29,9 +29,6 @@ jobs:
       envi: local-envi-job-1-stage
     environment: stage
     timeout-minutes: 2
-    defaults:
-      run:
-        working-directory: ee-dep
     strategy:
       fail-fast: true
       matrix:
