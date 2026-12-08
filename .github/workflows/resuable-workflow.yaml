@@ -16,9 +16,9 @@ on:
         type: boolean
       
     outputs:
-      result_data:
+      resuable_wf_output:
         description: "result data"
-        value: ${{ jobs.job-rw-1.outputs.out_data }}
+        value: ${{ jobs.job-rw-1.outputs.result_data }}
 
     secrets:
       API_KEY:
