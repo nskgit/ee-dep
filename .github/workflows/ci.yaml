@@ -28,14 +28,21 @@ jobs:
       name: job-1-sathesh
       envi: local-envi-job-1-stage
     environment: stage
+    timeout-minutes: 2
     steps:
       - name: checkout
         uses: actions/checkout@v7
         with:
           fetch_depth: 0
       - name: s0
+        id: coverage
         run: exit 1
-        continue-on-error: true
+        timeout-minutes: 1
+        continue-on-error: true 
+      - name: inspect failure
+        run: |
+          echo "outcome - ${{ steps.coverage.outcome }}"
+          echo "conclusion - ${{ steps.coverage.conclusion }}"
       - name: s1
         run: |
           date && uptime && pwd && ls -lrth
