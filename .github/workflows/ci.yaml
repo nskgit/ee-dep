@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 2
     defaults:
       run:
-        working-directory: sample-app
+        working-directory: ee-dep
     strategy:
       fail-fast: true
       matrix:
