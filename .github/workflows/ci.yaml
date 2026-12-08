@@ -48,7 +48,7 @@ jobs:
       - name: s3
         run: echo "Meta output from s2 in job1 is ${{ steps.meta.outputs.name }}"
       - name: s4
-        run: echo "${{ env.ENVI }}"
+        run: echo "${{ environment.ENVI }}"
     outputs:
       out_name: ${{ steps.meta.outputs.name }}
 
@@ -70,4 +70,4 @@ jobs:
           echo "${{ vars.AGE }} - ${{ secrets.PASSWORD }}"
           
       - name: s4
-        run: echo "${{ env.ENVI }}"
+        run: echo "${{ environment.ENVI }}"
