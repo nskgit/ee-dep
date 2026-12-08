@@ -1,9 +1,6 @@
 name: Caller resuable
 
 on:
-  push:
-    branches:
-      - solution
   workflow_dispatch:
 
 
