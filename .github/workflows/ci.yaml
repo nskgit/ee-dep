@@ -14,11 +14,16 @@ on:
 env:
   name: global-sathesh
 
+permissions:
+  contents: read
+
 jobs:
   job-1:
     runs-on: ubuntu-latest
     env:
       name: job-1-sathesh
+    environment:
+      name: stage
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -42,6 +47,8 @@ jobs:
           echo "name=${{ env.name }}" >> "$GITHUB_OUTPUT"
       - name: s3
         run: echo "Meta output from s2 in job1 is ${{ steps.meta.outputs.name }}"
+      - name: s4
+        run: echo "${{ env.ENVI }}"
     outputs:
       out_name: ${{ steps.meta.outputs.name }}
 
@@ -50,6 +57,8 @@ jobs:
     if: success()
     name: job 2
     runs-on: ubuntu-latest
+    environment:
+      name: prod
     steps:
       - name: second job step 1
         if: github.event_name == 'push' && github.ref == 'refs/heads/solution'
@@ -57,5 +66,8 @@ jobs:
           echo "Job-2 env name - ${{ env.name }}"
           echo "Job-1 output   - ${{ needs.job-1.outputs.out_name }}"
       - name: second job step 2
-        run:  echo "${{ vars.AGE }} - ${{ secrets.PASSWORD }}"
-
+        run:  |
+          echo "${{ vars.AGE }} - ${{ secrets.PASSWORD }}"
+          
+      - name: s4
+        run: echo "${{ env.ENVI }}"
