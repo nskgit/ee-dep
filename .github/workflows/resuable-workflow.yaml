@@ -38,4 +38,6 @@ jobs:
     if: inputs.run-lint
     steps:
       - name: rw-s-2
-        run: echo "${{ inputs.run-lint }} - ${{ secrets.API_KEY }}"
+        run: |
+          echo "${{ needs.job-rw-1.data.outputs.out_data }}"
+          echo "${{ inputs.run-lint }} - ${{ secrets.API_KEY }}"
