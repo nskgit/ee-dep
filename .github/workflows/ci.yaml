@@ -85,4 +85,4 @@ jobs:
         with:
           name: my-artifact
       - name: read artifcat
-        run: ls -lrth && cat my-artifact
+        run: ls -lrth && cat my-artifact.txt
