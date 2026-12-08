@@ -48,18 +48,22 @@ jobs:
       - name: s3
         run: echo "Meta output from s2 in job1 is ${{ steps.meta.outputs.name }}"
       - name: s4
-        run: | 
+        id: artifact
+        run: |
           echo "${{ vars.ENVI }}"
-          echo "test artifcat from job-1" > test_artifact.txt
+          file="test_artifact.txt"
+          echo "test artifcat from job-1" > "$file"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
           pwd && ls -lrth
       - name: upload artifcat
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          path: test_artifact.txt
+          path: ${{ steps.artifact.outputs.file }}
           if-no-files-found: error
           retention-days: 1
     outputs:
       out_name: ${{ steps.meta.outputs.name }}
+      artifact_file: ${{ steps.artifact.outputs.file }}
 
   job-2:
     needs: job-1
@@ -82,4 +86,6 @@ jobs:
       - name: download artifcat
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
       - name: read artifcat
-        run: pwd && ls -lrth && cat test_artifact.txt
+        env:
+          FILE: ${{ needs.job-1.outputs.artifact_file }}
+        run: pwd && ls -lrth && cat "$FILE"
