@@ -35,7 +35,7 @@ jobs:
 
   job-rw-2:
     runs-on: ubuntu-latest
-    if: ${{ inputs.run-lint }} || ${{ secrets.API_KEY }}
+    if: ${{ inputs.run-lint }}
     steps:
       - name: rw-s-2
         run: echo "${{ inputs.run-lint }} - ${{ secrets.API_KEY }}"
