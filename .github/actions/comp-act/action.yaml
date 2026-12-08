@@ -28,5 +28,4 @@ runs:
       id: data
       shell: bash
       run: |
-        [[ ${{ secrets.API_KEY }} ]] && echo "Secret given" || echo "No secret value"
         echo "out_data=${{ inputs.version }}" >> $GITHUB_OUTPUT
