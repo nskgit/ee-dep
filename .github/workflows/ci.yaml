@@ -56,6 +56,8 @@ jobs:
         with:
           name: my-artifact
           path: /tmp/test_artifact.text
+          if-no-files-found: error
+          retention-days: 1
     outputs:
       out_name: ${{ steps.meta.outputs.name }}
 
