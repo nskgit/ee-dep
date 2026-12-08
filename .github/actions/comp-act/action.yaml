@@ -28,4 +28,4 @@ runs:
       id: data
       shell: bash
       run: |
-        echo "out_data=${{ inputs.version }}" >> $GITHUB_OUTPUT
+        echo "out_data=${{ inputs.version }} - Action output" >> $GITHUB_OUTPUT
