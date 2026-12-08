@@ -93,4 +93,4 @@ jobs:
       - name: read artifcat
         env:
           FILE: ${{ needs.job-1.outputs.artifact_file }}
-        run: pwd && ls -lrth && cat "$FILE"
+        run: pwd && ls -lrth && cat "$FILE" && id
