@@ -10,13 +10,11 @@ inputs:
     description: 'Version reference'
     required: false
     default: '0.0.1'
-    type: string
 
   run-lint:
     description: "run-lint"
     required: false
     default: false
-    type: boolean
   
 outputs:
   comp_act_output:
