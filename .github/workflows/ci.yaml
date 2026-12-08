@@ -32,12 +32,12 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        version: [1.0, 2.0, 3.0]
+        version: [1, 2, 3]
     steps:
       - name: checkout
         uses: actions/checkout@v7
         with:
-          fetch_depth: 0
+          fetch_depth: ${{ matrix.version }}
       - name: s0
         id: coverage
         run: exit 1
@@ -47,7 +47,7 @@ jobs:
         run: |
           echo "outcome - ${{ steps.coverage.outcome }}"
           echo "conclusion - ${{ steps.coverage.conclusion }}"
-      - name: s1 - ${{ version }}
+      - name: s1
         run: |
           date && uptime && pwd && ls -lrth
           echo "${{ runner.os }} ${{ runner.arch }}"
