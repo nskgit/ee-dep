@@ -29,6 +29,10 @@ jobs:
       envi: local-envi-job-1-stage
     environment: stage
     timeout-minutes: 2
+    strategy:
+      fail-fast: true
+      matrix:
+        version: [1.0, 2.0, 3.0]
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -43,7 +47,7 @@ jobs:
         run: |
           echo "outcome - ${{ steps.coverage.outcome }}"
           echo "conclusion - ${{ steps.coverage.conclusion }}"
-      - name: s1
+      - name: s1 - ${{ version }}
         run: |
           date && uptime && pwd && ls -lrth
           echo "${{ runner.os }} ${{ runner.arch }}"
