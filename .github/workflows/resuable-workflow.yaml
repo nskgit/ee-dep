@@ -32,6 +32,8 @@ jobs:
         id: data
         run: |
           echo "out_data=${{ inputs.version }}" >> $GITHUB_OUTPUT
+    outputs:
+      result_data: ${{ steps.data.outputs.out_data }}
 
   job-rw-2:
     runs-on: ubuntu-latest
