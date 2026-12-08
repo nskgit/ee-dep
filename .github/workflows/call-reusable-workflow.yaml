@@ -1,0 +1,17 @@
+name: Caller resuable
+
+on:
+  push:
+    branches:
+      - solution
+  workflow_dispatch:
+
+
+jobs:
+  call-job:
+    uses: ./.github/reusable-workflow.yaml
+    with:
+      version: "1.2.3"
+      run-lint: true
+    secrets:
+      API_KEY: "!$^*^&)&)(&*&)"
