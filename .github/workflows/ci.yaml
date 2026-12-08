@@ -37,8 +37,8 @@ jobs:
           date && uptime && pwd && ls -lrth
           echo "${{ runner.os }} ${{ runner.arch }}"
           echo "${{ github.repository }} ${{ github.event_name }}"
-          echo "${{ github.ref_name }} ${{ github.sha }}"
-          echo "${{ github.run_id }} ${{ github.workspace }}"
+          echo ""${{ github.ref }} ${{ github.ref_name }} ${{ github.sha }}"
+          echo "${{ github.run_number }} ${{ github.run_id }} ${{ github.workspace }}"
       - name: s2
         id: meta
         env:
