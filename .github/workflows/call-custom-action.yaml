@@ -1,0 +1,21 @@
+name: caller custom action
+
+on:
+  push:
+    branches:
+      - solution
+
+
+jobs:
+  job-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: call custom action
+        id: custom
+        uses: ./.github/actions/comp-act
+        with:
+          version: "1.0.0"
+          run-lint: true
+      
+      - name: output from custom action
+        run: echo "${{ steps.custom.outputs.comp_act_output }}"

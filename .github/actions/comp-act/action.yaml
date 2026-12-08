@@ -1,0 +1,34 @@
+name: 'Composite action'
+description: 'This is a custom action'
+
+branding:
+  icon: 'package'
+  color: 'green'
+
+inputs:
+  version:
+    description: 'Version reference'
+    required: false
+    default: '0.0.1'
+    type: string
+
+  run-lint:
+    description: "run-lint"
+    required: false
+    default: false
+    type: boolean
+  
+outputs:
+  comp_act_output:
+    description: "result data"
+    value: ${{ steps.data.outputs.out_data }}
+
+runs:
+  using: composite
+  steps:
+    - name: rw-s-1
+      id: data
+      shell: bash
+      run: |
+        [[ ${{ secrets.API_KEY }} ]] && echo "Secret given" || echo "No secret value"
+        echo "out_data=${{ inputs.version }}" >> $GITHUB_OUTPUT
