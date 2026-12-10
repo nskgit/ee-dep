@@ -62,8 +62,8 @@ jobs:
           run: pip-audit
 
     outputs:
-      git_ref: steps.repodata.outputs.gh_ref
-      run_ref: steps.repodata.outputs.run_info
+      git_ref: ${{ steps.repodata.outputs.gh_ref }}
+      run_ref: ${{ steps.repodata.outputs.run_info }}
 
   build:
     needs: code-checks
@@ -71,4 +71,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build image
-        run: needs.code-checks.outputs.git_ref
+        run: |
+          ${{ needs.code-checks.outputs.git_ref }}
+          ${{ needs.code-checks.outputs.run_ref}}
