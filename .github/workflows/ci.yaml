@@ -1,15 +1,15 @@
 name: CI build
 
 on:
-  pull_request:
-    branches:
-      - main
-  push:
-    branches:
-      - solution
+  # pull_request:
+  #   branches:
+  #     - main
+  # push:
+  #   branches:
+  #     - solution
   workflow_dispatch:
-  schedule:
-    - cron: "0 0 * * *"
+  # schedule:
+  #   - cron: "0 0 * * *"
 
 env:
   name: global-sathesh

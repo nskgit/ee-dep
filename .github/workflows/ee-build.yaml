@@ -1,0 +1,45 @@
+name: EE build
+
+on:
+  push:
+    branches:
+      - solution
+  pull_request:
+    branches:
+      - main
+
+
+jobs:
+  code-quality:
+    runs-on: ubuntu-latest
+    env:
+      SRC: gist_api
+      TEST: tests
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: 'pyproject.toml'
+          cache: 'pip'
+          cache-dependency-path: 'pyproject.toml'
+
+      - name: Install Dev Dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Unit tests
+        run: pytest -v
+
+      - name: Security check
+        run: bandit -r gist_api
+
+      - name: Dependencies Vulnerability checks
+        run: pip-audit
+

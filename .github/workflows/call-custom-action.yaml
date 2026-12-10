@@ -1,9 +1,10 @@
 name: caller custom action
 
 on:
-  push:
-    branches:
-      - solution
+  # push:
+  #   branches:
+  #     - solution
+  workflow_dispatch
 
 
 jobs:
