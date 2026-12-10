@@ -96,4 +96,5 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           artifact-ids: ${{ needs.code-checks.outputs.artifact_id }}
-
+        
+      - run: ls -lrth
