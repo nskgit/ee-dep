@@ -46,7 +46,7 @@ jobs:
 
       - parallel:
         - name: Runner Info
-          run: ${{ steps.repodata.outputs.run_info }}
+          run: echo "${{ steps.repodata.outputs.run_info }}"
           
         - name: Lint
           run: |
@@ -70,9 +70,9 @@ jobs:
 
   build:
     needs: code-checks
-    if: always()
+    if: failure()
     runs-on: ubuntu-latest
     steps:
       - name: Build image
         run: |
-          ${{ needs.code-checks.outputs.git_ref }}
+          echo "${{ needs.code-checks.outputs.git_ref }}"
