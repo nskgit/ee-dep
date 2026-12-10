@@ -76,7 +76,7 @@ jobs:
       git_ref: ${{ steps.repodata.outputs.gh_ref }}
 
   build:
-    # needs: code-checks
+    needs: code-checks
     if: failure()
     runs-on: ubuntu-latest
     steps:
