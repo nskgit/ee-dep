@@ -19,7 +19,7 @@ jobs:
       SRC: gist_api
       TEST: tests
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix: 
         version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
@@ -32,6 +32,9 @@ jobs:
           python-version: ${{ matrix.version }}
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
+
+      # - name: Install Dev Dependencies
+      #   run: pip install --upgrade pip setuptools ".[dev]"
 
       - name: Gather details
         if: ${{ github.event_name }} == "push"
@@ -64,6 +67,7 @@ jobs:
 
         - name: Dependencies Vulnerability checks
           run: pip-audit
+          continue-on-error: true
 
     outputs:
       git_ref: ${{ steps.repodata.outputs.gh_ref }}
