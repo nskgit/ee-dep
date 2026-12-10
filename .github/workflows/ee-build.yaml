@@ -18,9 +18,9 @@ jobs:
     env:
       SRC: gist_api
       TEST: tests
-    strategy:
-      matrix: 
-        - ["3.11", "3.12", "3.13", "3.14"]
+    # strategy:
+    #   matrix: 
+    #     - ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -28,7 +28,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 
+          python-version-file: 'pyproject.toml' 
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
 
