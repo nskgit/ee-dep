@@ -70,7 +70,6 @@ jobs:
 
         - name: Dependencies Vulnerability checks
           run: |
-            ls -lrth /tmp/*
             pip-audit
           continue-on-error: true
         
