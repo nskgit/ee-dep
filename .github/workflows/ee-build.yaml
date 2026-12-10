@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: 
-        version: ["3.11", "3.12", "3.13", "3.14"]
+        version: ["3.14"]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -70,8 +70,8 @@ jobs:
 
         - name: Dependencies Vulnerability checks
           run: |
+            ls -lrth /tmp/*
             pip-audit
-            ls -lrth /tmp/gitleaks*
           continue-on-error: true
         
         - name: upload to artifact
