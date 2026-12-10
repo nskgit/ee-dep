@@ -47,7 +47,7 @@ jobs:
           run: bandit -r gist_api
 
         - name: Dependencies Vulnerability checks
-          run: pip-audit
+          run: exit 1
 
   build:
     needs: code-quality-security-checks
