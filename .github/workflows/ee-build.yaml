@@ -37,7 +37,7 @@ jobs:
       #   run: pip install --upgrade pip setuptools ".[dev]"
 
       - name: Gather details
-        if: ${{ github.event_name }} == "push"
+        if: github.event_name == "push"
         id: repodata
         run: | 
           pwd && ls -lrth && echo "Job ENV - ${{ env.SRC }}"
@@ -49,6 +49,7 @@ jobs:
 
       - parallel:
         - name: Runner Info
+          if: runner.os == "Linux"
           run: echo "${{ steps.repodata.outputs.run_info }}"
           
         - name: Lint
