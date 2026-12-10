@@ -135,16 +135,18 @@ jobs:
 
 
   deploy-stage:
+    needs: [build]
     uses: ./github/workflows/deploy.yaml
     with:
       environment: stage
       user: ${{ vars.DH_USERNAME }}
-      image: ${{ env.image }}:${{ github.sha }}
+      image: '${{ env.image }}:${{ github.sha }}'
     secrets:
       password: ${{ secrets.DH_TOKEN }} 
 
 
   deploy-prod:
+    needs: [deploy-stage]
     uses: ./github/workflows/deploy.yaml
     with:
       environment: prod
