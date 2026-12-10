@@ -29,7 +29,15 @@ jobs:
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
 
-      - run: pwd && ls -lrth && echo "Job ENV - ${{ env.SRC }}"
+      - name: Gather details
+        if: ${{ github.event_name }} == "push"
+        id: repodata
+        run: | 
+          pwd && ls -lrth && echo "Job ENV - ${{ env.SRC }}"
+          echo "gh_ref=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+
+      - name: display
+        run: steps.repodata.outputs.gh_ref
 
       - name: Install Dev Dependencies
         run: pip install -e ".[dev]"
@@ -49,10 +57,13 @@ jobs:
         - name: Dependencies Vulnerability checks
           run: pip-audit
 
+    outputs:
+      git_ref: steps.repodata.outputs.gh_ref
+
   build:
-    needs: code-quality-security-checks
+    needs: code-checks
     if: success()
     runs-on: ubuntu-latest
     steps:
       - name: Build image
-        run: date
+        run: needs.code-checks.outputs.git_ref
