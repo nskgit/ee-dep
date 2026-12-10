@@ -133,20 +133,26 @@ jobs:
       #     echo "${{ needs.code-checks.outputs.git_ref }}"
       #     ls -lrth
 
-        
 
   deploy-stage:
     needs: [build]
     runs-on: ubuntu-latest
     environment: stage
     steps:
-      - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
+      - name: Build login
+        # if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DH_USERNAME }}
+          password: ${{ secrets.DH_TOKEN }} 
+
       - name: download docker
         run: |
           docker version
           docker images
           docker pull {{ env.image }}:${{ github.sha }}
           docker images
+
       - name: create ctr
         run: |
           docker run -d -p 8080:8080 --name demo  ${{ vars.DH_USERNAME }}/${{ env.image }}:${{ github.sha }}
@@ -159,13 +165,20 @@ jobs:
     runs-on: ubuntu-latest
     environment: prod
     steps:
-      - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
+      - name: Build login
+        # if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DH_USERNAME }}
+          password: ${{ secrets.DH_TOKEN }} 
+
       - name: download docker
         run: |
           docker version
           docker images
           docker pull {{ env.image }}:${{ github.sha }}
           docker images
+          
       - name: create ctr
         run: |
           docker run -d -p 8080:8080 --name demo  ${{ vars.DH_USERNAME }}/${{ env.image }}:${{ github.sha }}
