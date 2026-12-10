@@ -24,7 +24,6 @@ jobs:
     environment: ${{ inputs.environment }}
     steps:
       - name: Build login
-        # if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
           username: ${{ inputs.user }}
