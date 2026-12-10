@@ -77,7 +77,7 @@ jobs:
 
   build:
     needs: code-checks
-    if: failure()
+    if: success()
     runs-on: ubuntu-latest
     steps:
       - name: Build image
