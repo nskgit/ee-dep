@@ -111,7 +111,7 @@ jobs:
       - name: Build push
         uses: docker/build-push-action@v7
         with:
-          push: ${{ github.event_name != 'pull_request'}}
+          push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
@@ -125,13 +125,13 @@ jobs:
       #     echo "${{ needs.code-checks.outputs.git_ref }}"
       #     ls -lrth
 
-  # deploy-stage:
-  #   needs: [build]
-  #   runs-on: ubuntu-latest
-  #   environment: stage
-  #   steps:
-  #     - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
-  #     - run: 
+  deploy-stage:
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment: stage
+    steps:
+      - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
+      - run: 
 
   # deploy-prod:
   #   needs: [deploy-stage]
