@@ -18,9 +18,10 @@ jobs:
     env:
       SRC: gist_api
       TEST: tests
-    # strategy:
-    #   matrix: 
-    #     - ["3.11", "3.12", "3.13", "3.14"]
+    strategy:
+      fail-fast: true
+      matrix: 
+        version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -28,7 +29,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version-file: 'pyproject.toml' 
+          python-version: ${{ matrix.version }}
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
 
@@ -40,13 +41,13 @@ jobs:
           echo "gh_ref=${{ github.ref_name }}" >> $GITHUB_OUTPUT
           echo "run_info=${{ runner.os }},${{ runner.arch }}" >> $GITHUB_OUTPUT
 
-      - name: display
-        run: steps.repodata.outputs.gh_ref
-
       - name: Install Dev Dependencies
-        run: pip install -e ".[dev]"
+        run: pip install ".[dev]"
 
       - parallel:
+        - name: Runner Info
+          run: ${{ steps.repodata.outputs.run_info }}
+          
         - name: Lint
           run: |
             ruff check .
@@ -58,12 +59,14 @@ jobs:
         - name: Security check
           run: bandit -r gist_api
 
+        - name: Secret Scanning
+          uses: gitleaks/gitleaks-action@v2
+
         - name: Dependencies Vulnerability checks
           run: pip-audit
 
     outputs:
       git_ref: ${{ steps.repodata.outputs.gh_ref }}
-      run_ref: ${{ steps.repodata.outputs.run_info }}
 
   build:
     needs: code-checks
@@ -73,4 +76,3 @@ jobs:
       - name: Build image
         run: |
           ${{ needs.code-checks.outputs.git_ref }}
-          ${{ needs.code-checks.outputs.run_ref}}
