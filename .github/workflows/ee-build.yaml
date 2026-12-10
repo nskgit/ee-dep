@@ -147,7 +147,7 @@ jobs:
 
 
   deploy-prod:
-    needs: [deploy-stage]
+    needs: [build, deploy-stage]
     uses: ./.github/workflows/deploy.yaml
     with:
       environment: prod
