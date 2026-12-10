@@ -74,12 +74,12 @@ jobs:
             pip-audit
           continue-on-error: true
         
-        - name: upload to artifact
-          id: artifact
-          uses: actions/upload-artifact@v7
-          with:
-            path: /tmp/gitleaks*
-            if-no-files-found: error
+      - name: upload to artifact
+        id: artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: /tmp/gitleaks*
+          if-no-files-found: error
 
     outputs:
       git_ref: ${{ steps.repodata.outputs.gh_ref }}
