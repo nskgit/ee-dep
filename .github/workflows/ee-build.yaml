@@ -47,11 +47,11 @@ jobs:
           run: bandit -r gist_api
 
         - name: Dependencies Vulnerability checks
-          run: exit 1
+          run: pip-audit
 
   build:
     needs: code-quality-security-checks
-    # if: success()
+    if: success()
     runs-on: ubuntu-latest
     steps:
       - name: Build image
