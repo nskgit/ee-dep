@@ -155,7 +155,7 @@ jobs:
 
       - name: create ctr
         run: |
-          docker run -d -p 8080:8080 --name demo  ${{ vars.DH_USERNAME }}/${{ env.image }}:${{ github.sha }}
+          docker run -d -p 8080:8080 --name demo ${{ env.image }}:${{ github.sha }}
           docker ps -a
           curl localhost:8080/health
           curl localhost:8080/octocat
@@ -176,12 +176,12 @@ jobs:
         run: |
           docker version
           docker images
-          docker pull {{ env.image }}:${{ github.sha }}
+          docker pull ${{ env.image }}:${{ github.sha }}
           docker images
           
       - name: create ctr
         run: |
-          docker run -d -p 8080:8080 --name demo  ${{ vars.DH_USERNAME }}/${{ env.image }}:${{ github.sha }}
+          docker run -d -p 8080:8080 --name demo ${{ env.image }}:${{ github.sha }}
           docker ps -a
           curl localhost:8080/health
           curl localhost:8080/octocat
