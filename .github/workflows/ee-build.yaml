@@ -78,7 +78,7 @@ jobs:
         id: artifact
         uses: actions/upload-artifact@v7
         with:
-          path: /tmp/gitleaks*
+          path: ./gist_api/*
           if-no-files-found: error
 
     outputs:
