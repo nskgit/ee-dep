@@ -1,0 +1,59 @@
+name: deployment
+
+on:
+  workflow_call:
+    inputs:
+      environment: 
+        required: true
+        default: stage
+        type: string
+      user:
+        required: true
+        type: string
+      image:
+        required: true
+        type: string
+      
+    secrets:
+      password:
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Build login
+        # if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ inputs.user }}
+          password: ${{ secrets.PASSWORD }} 
+
+      - name: download docker
+        run: |
+          docker version
+          docker images
+          docker pull ${{ inputs.image }}
+          docker images
+          
+      - name: Smoke Test
+        run: |
+          docker run -d -p 8080:8080 --name demo ${{ inputs.image }}
+          echo "sleep" 
+          sleep 10
+          docker ps -a
+          sleep 10
+          docker ps -a
+          docker ps | grep "demo"
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors localhost:8080/health
+          curl localhost:8080/octocat
+      
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs demo
+      
+      - name: Cleanup
+        if: always()
+        run: docker rm -f demo
+

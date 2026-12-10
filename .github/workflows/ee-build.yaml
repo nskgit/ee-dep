@@ -135,79 +135,20 @@ jobs:
 
 
   deploy-stage:
-    needs: [build]
-    runs-on: ubuntu-latest
-    environment: stage
-    steps:
-      - name: Build login
-        # if: github.event_name != 'pull_request'
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DH_USERNAME }}
-          password: ${{ secrets.DH_TOKEN }} 
+    uses: ./github/workflows/deploy.yaml
+    with:
+      environment: stage
+      user: ${{ vars.DH_USERNAME }}
+      image: ${{ env.image }}:${{ github.sha }}
+    secrets:
+      password: ${{ secrets.DH_TOKEN }} 
 
-      - name: download docker
-        run: |
-          docker version
-          docker images
-          docker pull ${{ env.image }}:${{ github.sha }}
-          docker images
-          
-      - name: Smoke Test
-        run: |
-          docker run -d -p 8080:8080 --name demo ${{ env.image }}:${{ github.sha }}
-          echo "sleep" 
-          sleep 10
-          docker ps -a
-          sleep 10
-          docker ps -a
-          docker ps | grep "demo"
-          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors localhost:8080/health
-          curl localhost:8080/octocat
-      
-      - name: Show container logs on failure
-        if: failure()
-        run: docker logs demo
-      
-      - name: Cleanup
-        if: always()
-        run: docker rm -f demo
 
   deploy-prod:
-    needs: [deploy-stage]
-    runs-on: ubuntu-latest
-    environment: prod
-    steps:
-      - name: Build login
-        # if: github.event_name != 'pull_request'
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DH_USERNAME }}
-          password: ${{ secrets.DH_TOKEN }} 
-
-      - name: download docker
-        run: |
-          docker version
-          docker images
-          docker pull ${{ env.image }}:${{ github.sha }}
-          docker images
-          
-      - name: Smoke Test
-        run: |
-          docker run -d -p 8080:8080 --name demo ${{ env.image }}:${{ github.sha }}
-          echo "sleep" 
-          sleep 10
-          docker ps -a
-          sleep 10
-          docker ps -a
-          docker ps | grep "demo"
-          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors localhost:8080/health
-          curl localhost:8080/octocat
-      
-      - name: Show container logs on failure
-        if: failure()
-        run: docker logs demo
-      
-      - name: Cleanup
-        if: always()
-        run: docker rm -f demo
+    uses: ./github/workflows/deploy.yaml
+    with:
+      environment: prod
+      user: ${{ vars.DH_USERNAME }}
+      image: ${{ env.image }}:${{ github.sha }}
+    secrets:
+      password: ${{ secrets.DH_TOKEN }} 
