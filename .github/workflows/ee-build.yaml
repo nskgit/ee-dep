@@ -45,6 +45,7 @@ jobs:
           echo "run_info=${{ runner.os }},${{ runner.arch }}" >> $GITHUB_OUTPUT
 
       - name: Install Dev Dependencies
+        if: env.TEST == 'tests'
         run: pip install ".[dev]"
 
       - parallel:
