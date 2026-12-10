@@ -179,9 +179,18 @@ jobs:
           docker pull ${{ env.image }}:${{ github.sha }}
           docker images
           
-      - name: create ctr
+      - name: Smoke Test
         run: |
           docker run -d -p 8080:8080 --name demo ${{ env.image }}:${{ github.sha }}
+          sleep 10
           docker ps -a
-          curl localhost:8080/health
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors localhost:8080/health
           curl localhost:8080/octocat
+      
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs demo
+      
+      - name: Cleanup
+        if: always()
+        run: docker rm -f demo
