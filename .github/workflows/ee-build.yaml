@@ -77,7 +77,7 @@ jobs:
         id: artifact
         uses: actions/upload-artifact@v7
         with:
-          path: ./gist_api/*
+          path: ./gist_api
           if-no-files-found: error
 
     outputs:
