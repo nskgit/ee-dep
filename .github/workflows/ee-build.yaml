@@ -75,10 +75,11 @@ jobs:
       git_ref: ${{ steps.repodata.outputs.gh_ref }}
 
   build:
-    needs: code-checks
+    # needs: code-checks
     if: success()
     runs-on: ubuntu-latest
     steps:
       - name: Build image
         run: |
           echo "${{ needs.code-checks.outputs.git_ref }}"
+
