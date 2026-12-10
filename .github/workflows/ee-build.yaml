@@ -132,25 +132,26 @@ jobs:
       # - run: |
       #     echo "${{ needs.code-checks.outputs.git_ref }}"
       #     ls -lrth
-
+    outputs:
+      image: ${{ env.image }}:${{ github.sha }} 
 
   deploy-stage:
     needs: [build]
-    uses: ./github/workflows/deploy.yaml
+    uses: ./.github/workflows/deploy.yaml
     with:
       environment: stage
       user: ${{ vars.DH_USERNAME }}
-      image: '${{ env.image }}:${{ github.sha }}'
+      image: ${{ needs.build.outputs.image }}
     secrets:
       password: ${{ secrets.DH_TOKEN }} 
 
 
   deploy-prod:
     needs: [deploy-stage]
-    uses: ./github/workflows/deploy.yaml
+    uses: ./.github/workflows/deploy.yaml
     with:
       environment: prod
       user: ${{ vars.DH_USERNAME }}
-      image: ${{ env.image }}:${{ github.sha }}
+      image: ${{ needs.build.outputs.image }}
     secrets:
       password: ${{ secrets.DH_TOKEN }} 
