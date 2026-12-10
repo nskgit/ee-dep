@@ -12,6 +12,9 @@ on:
 permissions:
   contents: read
 
+env:
+  image: '${{ vars.DH_USERNAME }}/demo'
+      
 jobs:
   # code-checks:
   #   runs-on: ubuntu-latest
@@ -88,17 +91,17 @@ jobs:
     # needs: code-checks
     # if: success()
     runs-on: ubuntu-latest
-    env:
-      image: 'demo'
     steps:
+      - uses: actions/checkout@v7
+
       - name: Extract Docker image metadata
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ vars.DH_USERNAME }}/${{ env.image }}
+          images: ${{ env.image }}
           tags: ${{ github.sha }}
 
-      - name: Build image
+      - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
       - name: Build login
@@ -109,12 +112,17 @@ jobs:
           password: ${{ secrets.DH_TOKEN }} 
           
       - name: Build push
+        env:
+          APP_VERSION: "2.0"
         uses: docker/build-push-action@v7
         with:
+          context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
+          build-args: |
+            APP_VERSION=${{ env.APP_VERSION }}
 
       # - name: download artifact
       #   uses: actions/download-artifact@v7
@@ -125,18 +133,42 @@ jobs:
       #     echo "${{ needs.code-checks.outputs.git_ref }}"
       #     ls -lrth
 
+        
+
   deploy-stage:
     needs: [build]
     runs-on: ubuntu-latest
     environment: stage
     steps:
       - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
-      - run: 
+      - name: download docker
+        run: |
+          docker version
+          docker images
+          docker pull {{ env.image }}:${{ github.sha }}
+          docker images
+      - name: create ctr
+        run: |
+          docker run -d -p 8080:8080 --name demo  ${{ vars.DH_USERNAME }}/${{ env.image }}:${{ github.sha }}
+          docker ps -a
+          curl localhost:8080/health
+          curl localhost:8080/octocat
 
-  # deploy-prod:
-  #   needs: [deploy-stage]
-  #   runs-on: ubuntu-latest
-  #   environment: prod
-  #   steps:
-  #     - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
-
+  deploy-prod:
+    needs: [deploy-stage]
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "${{ vars.ENVI }} - ${{ secrets.ENVIRONMENT }}"
+      - name: download docker
+        run: |
+          docker version
+          docker images
+          docker pull {{ env.image }}:${{ github.sha }}
+          docker images
+      - name: create ctr
+        run: |
+          docker run -d -p 8080:8080 --name demo  ${{ vars.DH_USERNAME }}/${{ env.image }}:${{ github.sha }}
+          docker ps -a
+          curl localhost:8080/health
+          curl localhost:8080/octocat
