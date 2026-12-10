@@ -182,8 +182,12 @@ jobs:
       - name: Smoke Test
         run: |
           docker run -d -p 8080:8080 --name demo ${{ env.image }}:${{ github.sha }}
+          echo "sleep" 
           sleep 10
           docker ps -a
+          sleep 10
+          docker ps -a
+          docker ps | grep "demo"
           curl -fsS --retry 15 --retry-delay 1 --retry-all-errors localhost:8080/health
           curl localhost:8080/octocat
       
