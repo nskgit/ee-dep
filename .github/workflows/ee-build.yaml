@@ -18,6 +18,9 @@ jobs:
     env:
       SRC: gist_api
       TEST: tests
+    strategy:
+      matrix: 
+        - ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -25,7 +28,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version-file: 'pyproject.toml'
+          python-version: 
           cache: 'pip'
           cache-dependency-path: 'pyproject.toml'
 
@@ -35,6 +38,7 @@ jobs:
         run: | 
           pwd && ls -lrth && echo "Job ENV - ${{ env.SRC }}"
           echo "gh_ref=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+          echo "run_info=${{ runner.os }},${{ runner.arch }}" >> $GITHUB_OUTPUT
 
       - name: display
         run: steps.repodata.outputs.gh_ref
@@ -59,10 +63,11 @@ jobs:
 
     outputs:
       git_ref: steps.repodata.outputs.gh_ref
+      run_ref: steps.repodata.outputs.run_info
 
   build:
     needs: code-checks
-    if: success()
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Build image
