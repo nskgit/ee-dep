@@ -69,11 +69,21 @@ jobs:
           continue-on-error: true
 
         - name: Dependencies Vulnerability checks
-          run: pip-audit
+          run: |
+            pip-audit
+            ls -lrth /tmp/gitleaks*
           continue-on-error: true
+        
+        - name: upload to artifact
+          id: artifact
+          uses: actions/upload-artifact@v7
+          with:
+            path: /tmp/gitleaks*
+            if-no-files-found: error
 
     outputs:
       git_ref: ${{ steps.repodata.outputs.gh_ref }}
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
 
   build:
     needs: code-checks
@@ -83,4 +93,8 @@ jobs:
       - name: Build image
         run: |
           echo "${{ needs.code-checks.outputs.git_ref }}"
+      - name: download artifact
+        uses: actions/download-artifact@v7
+        with:
+          artifact-ids: ${{ needs.code-checks.outputs.artifact_id }}
 
