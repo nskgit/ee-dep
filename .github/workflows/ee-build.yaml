@@ -150,7 +150,7 @@ jobs:
         run: |
           docker version
           docker images
-          docker pull {{ env.image }}:${{ github.sha }}
+          docker pull ${{ env.image }}:${{ github.sha }}
           docker images
 
       - name: create ctr
